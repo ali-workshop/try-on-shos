@@ -113,20 +113,16 @@ Before generating the final output, verify:
 """
 
 def run_tryon(model_file_path: str, garment_file_path: str):
-    
-
-    # Upload both files to Gemini
-    model_file = client.files.upload(file=model_file_path)
-    garment_file = client.files.upload(file=garment_file_path)
+    person_img = Image.open(model_file_path).convert("RGB")
+    garment_img = Image.open(garment_file_path).convert("RGB")
 
     # Request to Gemini
     response = client.models.generate_content(
-        model="models/gemini-2.5-flash-image",
+        model="gemini-2.5-flash-image",
         contents=[
-            
-            model_file,
-            garment_file,
-            types.Part(text=PROMPT),
+            PROMPT,
+            person_img,
+            garment_img,
         ]
     )
 
